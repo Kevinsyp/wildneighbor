@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1FA67A" />
+  <title>遇见Ta · 暂时无法打开</title>
+  <style>
+    :root { color-scheme: light; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #F6F7F5; color: #1A1A1A; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+    }
+    .card {
+      background: #fff; border-radius: 16px; padding: 36px 28px; max-width: 360px;
+      width: 100%; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,.08);
+    }
+    .icon {
+      width: 72px; height: 72px; margin: 0 auto 20px; border-radius: 18px;
+      background: #1FA67A; display: flex; align-items: center; justify-content: center;
+    }
+    .icon svg { width: 44px; height: 44px; }
+    h1 { font-size: 19px; margin-bottom: 12px; }
+    p { font-size: 14px; color: #666666; line-height: 1.7; margin-bottom: 24px; }
+    .btn {
+      display: inline-block; background: #1FA67A; color: #fff; border: none;
+      padding: 11px 32px; border-radius: 22px; font-size: 15px; cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:active { background: #0E5A3C; }
+    .tip { margin-top: 16px; font-size: 12px; color: #999999; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">
+      <svg viewBox="0 0 100 100" fill="#fff">
+        <ellipse cx="50" cy="62" rx="23" ry="19"/>
+        <ellipse cx="26" cy="40" rx="9" ry="11"/>
+        <ellipse cx="42" cy="28" rx="9" ry="12"/>
+        <ellipse cx="58" cy="28" rx="9" ry="12"/>
+        <ellipse cx="74" cy="40" rx="9" ry="11"/>
+      </svg>
+    </div>
+    <h1 id="title">暂时无法打开</h1>
+    <p id="desc">网络连接似乎断开了。请检查网络后重试，你之前浏览的内容仍可离线查看。</p>
+    <a class="btn" href="/" id="retry">重新加载</a>
+    <div class="tip">遇见Ta · 城市动物记录</div>
+  </div>
+  <script>
+    // 探测根路径：403 → sharecode Cookie 过期，提示重新激活；其余 → 离线
+    fetch('/', { method: 'GET', cache: 'no-store' }).then(function (res) {
+      if (res.status === 403) {
+        document.getElementById('title').textContent = '需要重新激活';
+        document.getElementById('desc').textContent =
+          '应用授权已过期（超过 30 天未打开）。请点击下方按钮重新打开分享链接激活，之后即可正常使用桌面图标。';
+        var btn = document.getElementById('retry');
+        btn.textContent = '重新激活';
+        btn.href = '/?sharecode=SC6QCMBVZV';
+      }
+    }).catch(function () { /* 离线，保持默认文案 */ });
+  </script>
+</body>
+</html>

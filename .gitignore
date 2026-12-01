@@ -1,0 +1,49 @@
+# ---- 依赖与构建产物 ----
+node_modules/
+client/dist/
+server/public/
+
+# ---- 运行时数据（含用户隐私，绝不入库）----
+server/data/wildneighbor.db*
+server/data/.jwt_secret
+server/data/.phone_salt
+server/data/.amap_web_key
+server/data/.admin_init_password
+server/data/admin_reset_pw.txt
+server/data/logs/
+server/uploads/*
+!server/uploads/seed_*.jpg
+
+# ---- 密钥与本地配置 ----
+.env
+.env.*
+!.env.example
+client/.env.local
+client/src/amap-config.local.js
+wn_cookies.txt
+*.pem
+
+# ---- 内部工作区（备份/审计/记忆，含全库快照与口令）----
+.workbuddy/
+.wbapp_*.genie
+output/
+
+# ---- 需求文档与无关文件（含个人信息）----
+*.docx
+*.xlsx
+AUDIT_REPORT.md
+AUDIT_BACKLOG.xlsx
+CODE_REVIEW.md
+ADMIN_GUIDE.md
+DEV_MANUAL.md
+gen_blog_doc.py
+verify_doc.py
+signin.js
+
+# ---- 系统杂项 ----
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE
+.idea/

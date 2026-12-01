@@ -1,0 +1,233 @@
+/* ============================================================
+   野邻全局设计 Token（界面优化建议 2026-11-19）
+   单一强调色 #1FA67A；六档字号；4px 间距基数；两级投影；
+   hairline 分隔；毛玻璃吸底栏；150ms ease-out 动效。
+   ============================================================ */
+:root {
+  /* 色彩 */
+  --wn-primary: #1FA67A;        /* 主绿：唯一强调色 */
+  --wn-primary-dark: #0E5A3C;   /* 深绿：按下态 / 强强调 */
+  --wn-primary-light: #E6F4EF;  /* 选中绿底（tab / tag） */
+  --wn-bg: #F6F7F5;             /* 页面背景 */
+  --wn-card: #FFFFFF;           /* 卡片底色 */
+  --wn-text: #1A1A1A;           /* 主文字 */
+  --wn-text-sub: #666666;       /* 次文字 */
+  --wn-text-weak: #999999;      /* 弱文字 / 占位 */
+  --wn-line: #ECECEC;           /* hairline 分隔线 */
+  --wn-press: #F2F2F2;          /* 按态 / 纯文字卡底 */
+  --wn-danger: #E5484D;         /* 未读 / 警示红 */
+  --wn-danger-bg: #FDECEE;
+  --wn-star: #F5A623;           /* 评分星色（仅评分场景） */
+  --wn-gender-male: #5B8FF9;
+  --wn-gender-female: #E5484D;
+
+  /* 圆角 */
+  --wn-radius: 12px;            /* 卡片 */
+  --wn-radius-chip: 8px;        /* chip / 小徽章 */
+
+  /* 投影（仅两级） */
+  --wn-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --wn-shadow-float: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+  /* 间距与安全区（安卓 env() 返 0 时保底 4px） */
+  --wn-safe-bottom: max(env(safe-area-inset-bottom, 0px), 4px);
+  --wn-tabbar-h: calc(58px + var(--wn-safe-bottom));
+
+  /* 动效 */
+  --wn-ease: 150ms ease-out;
+
+  /* Vant 主题变量同步 */
+  --van-primary-color: #1FA67A;
+  --van-success-color: #1FA67A;
+  --van-danger-color: #E5484D;
+  --van-text-color: #1A1A1A;
+  --van-text-color-2: #666666;
+  --van-text-color-3: #999999;
+  --van-border-color: #ECECEC;
+  --van-background: #F6F7F5;
+  --van-background-2: #FFFFFF;
+  --van-active-color: #F2F2F2;
+  --van-tabbar-item-active-color: #1FA67A;
+  --van-tabs-bottom-bar-color: #1FA67A;
+  --van-switch-on-background: #1FA67A;
+  --van-slider-active-background: #1FA67A;
+  --van-stepper-button-round-theme-color: #1FA67A;
+}
+
+/* 深色模式（审计 P2-3）：html.dark 由 theme.js 按系统偏好/手动开关切换。
+   只覆盖设计 Token，页面组件均引用变量即自动跟随；Vant 由 van-theme-dark 官方类接管。 */
+html.dark {
+  --wn-primary: #2FBF8F;        /* 深底上提亮主绿保证对比度 */
+  --wn-primary-dark: #7FDDBB;
+  --wn-primary-light: #123528;  /* 选中绿底（深） */
+  --wn-bg: #14171A;
+  --wn-card: #1E2226;
+  --wn-text: #E8EAED;
+  --wn-text-sub: #A6ADB4;
+  --wn-text-weak: #7A828A;
+  --wn-line: #2C3238;
+  --wn-press: #262B30;
+  --wn-danger: #F16A6F;
+  --wn-danger-bg: #3A2224;
+  --wn-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --wn-shadow-float: 0 8px 24px rgba(0, 0, 0, 0.45);
+
+  --van-primary-color: #2FBF8F;
+  --van-success-color: #2FBF8F;
+  --van-danger-color: #F16A6F;
+  --van-text-color: #E8EAED;
+  --van-text-color-2: #A6ADB4;
+  --van-text-color-3: #7A828A;
+  --van-border-color: #2C3238;
+  --van-background: #14171A;
+  --van-background-2: #1E2226;
+  --van-active-color: #262B30;
+  --van-tabbar-item-active-color: #2FBF8F;
+  --van-tabs-bottom-bar-color: #2FBF8F;
+  --van-switch-on-background: #2FBF8F;
+  --van-slider-active-background: #2FBF8F;
+  --van-stepper-button-round-theme-color: #2FBF8F;
+}
+html.dark .wn-tabbar.van-tabbar { background: rgba(20, 23, 26, 0.85); }
+html.dark .van-cell__value { color: #C6CBD1; }
+html.dark img { filter: brightness(0.92); } /* 深色下略压图片亮度，减少刺眼 */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--wn-bg);
+  color: var(--wn-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-variant-numeric: tabular-nums; /* 全局等宽数字：计数增减不抖动 */
+  -webkit-font-smoothing: antialiased;
+}
+#app { max-width: 560px; margin: 0 auto; min-height: 100vh; background: var(--wn-bg); }
+/* 管理后台为桌面级工作台：解除移动端 560px 宽度限制 */
+#app:has(.admin-page) { max-width: none; }
+
+.page { padding-bottom: var(--wn-tabbar-h); min-height: 100vh; scroll-padding-bottom: var(--wn-tabbar-h); }
+.page-no-tab { padding-bottom: calc(16px + var(--wn-safe-bottom)); min-height: 100vh; }
+
+.wn-card {
+  background: var(--wn-card);
+  border-radius: var(--wn-radius);
+  overflow: hidden;
+  box-shadow: var(--wn-shadow-card);
+}
+
+/* 瀑布流双列：列间距 8px，页面水平边距 16px */
+.waterfall { display: flex; gap: 8px; padding: 8px 16px 16px; align-items: flex-start; scroll-padding-bottom: var(--wn-tabbar-h); }
+.waterfall-col { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+
+/* 帖子卡片：标题 14/600、辅助信息 12/400，位置单行截断 */
+.post-card {
+  background: var(--wn-card); border-radius: var(--wn-radius); overflow: hidden; cursor: pointer;
+  box-shadow: var(--wn-shadow-card); transition: background-color var(--wn-ease);
+}
+.post-card:active { background: var(--wn-press); }
+.post-card .cover-wrap { position: relative; width: 100%; overflow: hidden; }
+.post-card .cover { width: 100%; height: 100%; display: block; object-fit: cover; background: var(--wn-primary-light); }
+.post-card .video-badge { position: absolute; right: 8px; bottom: 8px; color: #fff; font-size: 22px; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+.post-card .no-cover.video-ph { justify-content: center; background: var(--wn-press); }
+.post-card .no-cover {
+  min-height: 120px; padding: 16px 12px; background: var(--wn-press); border-radius: var(--wn-radius-chip) var(--wn-radius-chip) 0 0;
+  color: var(--wn-text); font-size: 15px; line-height: 1.5;
+  display: flex; align-items: center;
+}
+.post-card .no-cover span {
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+}
+.post-card .body { padding: 8px 12px 12px; }
+.post-card .title {
+  font-size: 14px; font-weight: 600; line-height: 1.45; margin: 0 0 6px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.post-card .animal-chip {
+  display: inline-flex; align-items: center; gap: 4px; max-width: 100%;
+  font-size: 12px; color: var(--wn-primary-dark);
+  background: var(--wn-primary-light); border-radius: var(--wn-radius-chip); padding: 2px 8px; margin-bottom: 6px;
+}
+.post-card .animal-chip img { width: 14px; height: 14px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.post-card .loc {
+  font-size: 12px; color: var(--wn-text-sub); margin-bottom: 6px;
+  display: flex; align-items: center; gap: 2px; min-width: 0;
+}
+.post-card .loc .loc-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.post-card .loc .van-icon { flex-shrink: 0; position: relative; top: 1px; }
+.post-card .meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--wn-text-sub); }
+.post-card .meta .author { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.post-card .meta .author img { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.post-card .meta .author span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 70px; }
+.post-card .meta .counts { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+.post-card .meta .counts .van-icon { position: relative; top: 1px; }
+
+/* 通用小组件 */
+.wn-section-title {
+  font-size: 15px; font-weight: 600; padding: 16px 16px 8px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.wn-empty { text-align: center; color: var(--wn-text-weak); padding: 48px 16px; font-size: 13px; line-height: 1.5; }
+.wn-tip { font-size: 12px; color: var(--wn-text-weak); line-height: 1.5; }
+.wn-tag {
+  display: inline-block; font-size: 12px; color: var(--wn-primary-dark);
+  background: var(--wn-primary-light); border-radius: var(--wn-radius-chip); padding: 2px 8px; margin-right: 6px;
+}
+
+/* 空态引导 chip：主绿描边白底 */
+.wn-empty-chip {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 12px;
+  height: 32px; padding: 0 16px; border-radius: 16px; cursor: pointer;
+  border: 1px solid var(--wn-primary); color: var(--wn-primary); background: var(--wn-card);
+  font-size: 13px; font-weight: 500; transition: background-color var(--wn-ease);
+}
+.wn-empty-chip:active { background: var(--wn-primary-light); }
+
+/* 头像占位 */
+.avatar-fallback {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--wn-primary-light); color: var(--wn-primary-dark);
+  border-radius: 50%; font-size: 12px; flex-shrink: 0;
+}
+
+/* 导航栏：标题 18/600 */
+.van-nav-bar { background: var(--wn-card); }
+.van-nav-bar__title { font-size: 18px; font-weight: 600; }
+
+/* 设置类列表：行最小 48px，左右 16px，hairline 分隔 */
+.van-cell { padding: 12px 16px; font-size: 15px; }
+.van-cell__title { color: var(--wn-text); }
+.van-cell__value { color: #333333; }
+.van-cell__label { font-size: 12px; color: var(--wn-text-weak); }
+
+/* ============================================================
+   Tab 统一规范：首页推荐/关注、论坛分类、我的内容管理
+   选中 15/600 主文字 + 20×3 绿色下划线（居中不满铺）
+   未选 14/400 次文字
+   ============================================================ */
+.van-tabs__nav--line { background: var(--wn-card); }
+.van-tabs__wrap { height: 44px; }
+.van-tab {
+  font-size: 14px; font-weight: 400; color: var(--wn-text-sub);
+  line-height: 44px; padding: 0 12px;
+  transition: color var(--wn-ease), font-weight var(--wn-ease);
+}
+.van-tab--active { font-size: 15px; font-weight: 600; color: var(--wn-text); }
+.van-tabs__line { width: 20px !important; height: 3px; border-radius: 2px; bottom: 15px; background: var(--wn-primary); }
+
+/* TabBar 毛玻璃 + 安全区：背景延伸到手势条区 */
+.wn-tabbar.van-tabbar {
+  height: var(--wn-tabbar-h);
+  padding-bottom: calc(var(--wn-safe-bottom) + 4px);
+  background: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-top: 0.5px solid var(--wn-line);
+}
+
+/* 吸底按钮通用：48px 高、全圆角、主绿底、按下深绿 */
+.wn-save-btn { height: 48px; font-size: 16px; font-weight: 600; }
+.wn-save-btn.van-button--primary:active { background: var(--wn-primary-dark); border-color: var(--wn-primary-dark); }
+
+/* hairline 工具类 */
+.wn-hairline-top { border-top: 0.5px solid var(--wn-line); }
+.wn-hairline-bottom { border-bottom: 0.5px solid var(--wn-line); }
